@@ -22,7 +22,44 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}.wn{color:var(--wn)}.er{color:var(
 label{display:block;font-size:12px;color:var(--mu)}input,select{width:100%;padding:7px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
 .st td,.st th{text-align:left}.fg{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 #pt{display:none;font-weight:600;color:var(--tx)}@media print{#pt{display:block!important}nav,.row,.btn,.np{display:none!important}:root:root:root{--bg:#fff;--cd:#fff;--tx:#000;--mu:#444;--bd:#bbb}.c{break-inside:avoid}.ch{height:220px}main{padding:0}}
-</style></head><body>
+</style></head><div id="pasteBox" style="background:#fff;padding:15px;border-radius:12px;margin:14px 16px;border:2px dashed #2563eb">
+<h3 style="margin:0 0 8px">📋 Paste Morning Message Here</h3>
+<textarea id="msgInput" rows="8" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px" placeholder="Paste Good morning sir... message here"></textarea>
+<button onclick="parseMsg()" style="width:100%;padding:12px;background:#2563eb;color:#fff;border:none;border-radius:8px;font-weight:bold;margin-top:8px">✨ Auto Fill Data</button>
+<div id="parsedResult" style="margin-top:10px"></div>
+</div>
+<script>
+function parseMsg(){
+var t=document.getElementById('msgInput').value;
+if(!t) return alert('First paste message');
+function getNum(p){var m=t.match(p); return m?m[1]:'';}
+var date=getNum(/working date:-\s*([0-9\/]+)/i);
+var tg1=getNum(/Tg-1 gen:\s*(-?[0-9]+)/i);
+var tg1T=getNum(/Tg-1 gen:[^\n]*?\/\s*([0-9]+)/i);
+var tg2=getNum(/Tg-2 gen:\s*(-?[0-9]+)/i);
+var tg2T=getNum(/Tg-2 gen:[^\n]*?\/\s*([0-9]+)/i);
+var tot=getNum(/Total gen:\s*(-?[0-9]+)/i);
+var exp=getNum(/Export:\s*(-?[0-9]+)/i);
+var inh=getNum(/Inhouse:\s*(-?[0-9]+)/i);
+document.getElementById('parsedResult').innerHTML='<b>✅ Data Found:</b><br>Date: '+date+'<br>TG-1: '+tg1+' / '+tg1T+'<br>TG-2: '+tg2+' / '+tg2T+'<br>Total: '+tot+'<br>Export: '+exp+'<br>Inhouse: '+inh+'<br><br><button onclick="fillForm()" style="padding:10px 14px;background:#16a34a;color:#fff;border:none;border-radius:6px;font-weight:bold">➡️ Entry Form madhe Bhara</button>';
+window._p={date:date,tg1:tg1,tg2:tg2,exp:exp,inh:inh};
+}
+function fillForm(){
+var p=window._p; if(!p) return;
+var inputs=document.querySelectorAll('input');
+var filled=0;
+inputs.forEach(function(el){
+var lab=(el.previousElementSibling?el.previousElementSibling.innerText:'')+' '+(el.parentElement?el.parentElement.innerText:'');
+lab=lab.toLowerCase();
+if(lab.includes('date') && p.date && el.type==='date'){ try{var d=p.date.split('/'); el.value=d[2]+'-'+d[1]+'-'+d[0]; filled++;}catch(e){} }
+else if(lab.includes('tg-01') && p.tg1){ el.value=p.tg1; filled++; }
+else if(lab.includes('tg-02') && p.tg2){ el.value=p.tg2; filled++; }
+else if(lab.includes('export') && p.exp){ el.value=p.exp; filled++; }
+else if(lab.includes('in-house') && p.inh){ el.value=p.inh; filled++; }
+});
+alert(filled>0 ? 'Bharla! '+filled+' box bharle. Aata Save dab.' : 'Form ughadla nahi? Aadhi Add Entry / Daily energy entry var click karun form ughad, mag parat Fill dab.');
+}
+</script><body>
 <header><h1>LSECIL Energy Dashboard · Season 2026–27</h1><p>15 MW + 16.5 MW TG sets (31.5 MW) · built from the Daily Energy Report workbook · entries you add are saved in this browser</p><p id="pt"></p></header>
 <nav id="nav"></nav><main id="v"></main>
 <script>
